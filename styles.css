@@ -1,0 +1,114 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* Input and Button Styling */
+.input-area {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+#task-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px 0 0 5px;
+    font-size: 16px;
+}
+
+#add-button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#add-button:hover {
+    background-color: #0056b3;
+}
+
+/* Task List Styling */
+#task-list {
+    list-style: none;
+    padding: 0;
+}
+
+#task-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    margin-bottom: 8px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    cursor: pointer;
+    border-left: 5px solid #007bff; /* Color for incomplete tasks (BLUE) */
+}
+
+/* ⬅️ THIS IS THE CRUCIAL FIX ➡️ */
+#task-list li span {
+    /* Ensures the text stretches to fill the space */
+    flex-grow: 1; 
+    margin-right: 15px; 
+    /* Ensures the text is fully opaque and aligned */
+    opacity: 1;
+}
+
+.delete-button {
+    background: none;
+    border: none;
+    color: #f00;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 16px;
+}
+
+/* Completed Task Styles */
+.completed {
+    /* 1. Changes text opacity */
+    opacity: 0.6;
+    /* 2. Changes the border color to GREEN */
+    border-left: 5px solid #28a745 !important; 
+}
+
+/* ⬅️ THIS IS THE SECOND CRUCIAL FIX ➡️ */
+/* We must apply the line-through directly to the text (span) inside the completed list item */
+.completed span {
+    text-decoration: line-through;
+}
+
+/* Progress Tracker Styling */
+.progress-tracker {
+    text-align: center;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+    font-weight: bold;
+    color: #333;
+}
